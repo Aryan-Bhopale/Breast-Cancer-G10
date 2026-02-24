@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MammoAI · breast health insight</title>
+    <!-- Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf8f7;   /* warm, soft background */
+            color: #2e2b2b;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* minimalist container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 2rem 1rem 2rem;
+        }
+
+        /* header / navigation — clean, airy */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0 2.2rem 0;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 350;
+            letter-spacing: -0.5px;
+            color: #3a4a4e;
+        }
+        .logo span {
+            font-weight: 600;
+            color: #b15b6d;   /* subtle rose – hints breast cancer awareness */
+            margin-right: 0.1rem;
+        }
+        .logo i {
+            font-size: 1.6rem;
+            color: #b9877c;
+            margin-right: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.8rem;
+            font-weight: 300;
+            font-size: 1rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #3e4446;
+            transition: color 0.2s;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-links a:hover {
+            color: #b15b6d;
+            border-bottom-color: #b9877c;
+        }
+
+        /* soft fade-in animation for sections */
+        @keyframes gentleFade {
+            0% { opacity: 0; transform: translateY(16px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            animation: gentleFade 1.1s ease forwards;
+        }
+
+        /* hero / main message */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 3rem 0 2rem 0;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 350;
+            letter-spacing: -0.02em;
+            max-width: 800px;
+            line-height: 1.3;
+            color: #2b3a3d;
+        }
+        .hero h1 strong {
+            font-weight: 600;
+            color: #b15b6d;
+        }
+
+        .hero .sub {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #5e6769;
+            margin-top: 1rem;
+            max-width: 620px;
+        }
+
+        /* information cards / minimalist grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin: 3.5rem 0 4rem 0;
+        }
+
+        .info-item {
+            background: rgba(255, 250, 245, 0.6);
+            backdrop-filter: blur(2px);
+            padding: 2rem 1.2rem;
+            border-radius: 32px;
+            border: 1px solid #f0e3dd;
+            box-shadow: 0 10px 20px -8px rgba(90, 60, 60, 0.08);
+            transition: all 0.25s;
+        }
+        .info-item:hover {
+            transform: translateY(-6px);
+            border-color: #e3cbc2;
+            box-shadow: 0 20px 25px -12px rgba(140, 100, 100, 0.12);
+        }
+
+        .info-item i {
+            font-size: 2.2rem;
+            color: #b9877c;
+            margin-bottom: 1rem;
+        }
+
+        .info-item h3 {
+            font-weight: 500;
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            color: #3e4b4f;
+        }
+
+        .info-item p {
+            font-weight: 300;
+            color: #4f5b5e;
+        }
+
+        /* image + AI generation snippet */
+        .image-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+            justify-content: center;
+            margin: 4rem 0 3rem 0;
+            background: #fcf8f5;
+            border-radius: 48px;
+            padding: 3rem 2.5rem;
+            border: 1px solid #f2e3dc;
+        }
+
+        .img-placeholder {
+            flex: 1 1 260px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .img-card {
+            max-width: 320px;
+            background: #ffffffb3;
+            border-radius: 36px;
+            padding: 1.2rem 1.2rem 1.8rem 1.2rem;
+            box-shadow: 0 25px 35px -14px #bba69d;
+            border: 1px solid #ffece5;
+            transition: transform 0.3s ease;
+        }
+        .img-card:hover {
+            transform: scale(1.02);
+        }
+
+        .img-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 24px;
+            display: block;
+            margin-bottom: 0.8rem;
+            background: #ede0db; /* fallback while image loads */
+        }
+
+        .img-caption {
+            font-weight: 300;
+            font-size: 0.9rem;
+            color: #624e47;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        .img-caption i {
+            color: #b9877c;
+        }
+
+        .gen-description {
+            flex: 1 1 280px;
+        }
+        .gen-description h2 {
+            font-weight: 400;
+            font-size: 2rem;
+            color: #2b3a3d;
+            margin-bottom: 1rem;
+        }
+        .gen-description h2 span {
+            font-weight: 600;
+            color: #b15b6d;
+        }
+        .gen-description p {
+            font-weight: 300;
+            font-size: 1.1rem;
+            color: #4f5f63;
+            border-left: 3px solid #dbb6ab;
+            padding-left: 1.5rem;
+        }
+
+        /* about us — minimal, clean */
+        .about-section {
+            background: #fefcfb;
+            border-radius: 48px;
+            padding: 2.8rem 2.5rem;
+            margin: 3rem 0 2.5rem 0;
+            border: 1px solid #ecdad2;
+            box-shadow: 0 8px 16px -12px #cfa798;
+        }
+
+        .about-section h2 {
+            font-weight: 400;
+            font-size: 2rem;
+            letter-spacing: -0.3px;
+            color: #2e4045;
+            margin-bottom: 1.5rem;
+        }
+        .about-section h2 i {
+            color: #b15b6d;
+            margin-right: 12px;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: space-between;
+        }
+        .about-text {
+            flex: 2 1 300px;
+            font-weight: 300;
+            color: #40575d;
+            font-size: 1.15rem;
+        }
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+        .about-highlight {
+            flex: 1 1 200px;
+            background: #f4eae6;
+            border-radius: 28px;
+            padding: 1.8rem 1.8rem;
+            text-align: center;
+            border: 1px solid #e5cfc6;
+        }
+        .about-highlight i {
+            font-size: 2.6rem;
+            color: #9f6e64;
+            margin-bottom: 0.6rem;
+        }
+        .about-highlight h4 {
+            font-weight: 500;
+            font-size: 1.4rem;
+            color: #2e4045;
+            margin-bottom: 0.3rem;
+        }
+        .about-highlight p {
+            font-weight: 300;
+            color: #5b6f74;
+        }
+
+        /* BUTTONS — predict & generate (integration placeholders) */
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin: 4rem 0 3rem 0;
+        }
+
+        .action-btn {
+            border: none;
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 380;
+            padding: 1rem 3.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 5px 18px rgba(170, 130, 120, 0.15);
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid rgba(180, 130, 120, 0.2);
+            backdrop-filter: blur(4px);
+            transform: translateY(0);
+        }
+
+        .action-btn i {
+            font-size: 1.3rem;
+        }
+
+        .btn-predict {
+            background: #f2e4df;
+            color: #4c4a48;
+            border: 1px solid #dfc5bb;
+        }
+        .btn-predict:hover {
+            background: #eed9d0;
+            border-color: #b9877c;
+            box-shadow: 0 16px 24px -12px #ad7f74;
+            transform: translateY(-3px);
+        }
+
+        .btn-generate {
+            background: #faf0ec;
+            color: #3f4d50;
+            border: 1px solid #d9bcb2;
+        }
+        .btn-generate:hover {
+            background: #ffe5db;
+            border-color: #b15b6d;
+            box-shadow: 0 16px 28px -12px #b6786a;
+            transform: translateY(-3px);
+        }
+
+        .action-note {
+            text-align: center;
+            font-weight: 300;
+            font-size: 0.95rem;
+            color: #957f78;
+            margin-top: -1.5rem;
+            margin-bottom: 3rem;
+        }
+        .action-note i {
+            font-size: 0.7rem;
+            color: #b9877c;
+            margin: 0 4px;
+        }
+
+        /* footer — clean, airy */
+        .footer {
+            border-top: 1px solid #edd9d1;
+            margin-top: 3.5rem;
+            padding: 2.5rem 0.5rem 1.5rem 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #5b7075;
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        .footer .copyright i {
+            color: #b9877c;
+            margin: 0 6px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #5d7379;
+            margin-left: 2rem;
+            transition: color 0.2s;
+            border-bottom: 1px dotted transparent;
+        }
+        .footer-links a:hover {
+            color: #b15b6d;
+            border-bottom: 1px dotted #b9877c;
+        }
+
+        /* micro-animation on load for buttons */
+        @keyframes softPop {
+            0% { opacity: 0; transform: scale(0.96); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .action-btn {
+            animation: softPop 0.8s ease forwards;
+        }
+
+        /* responsive tweaks */
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                align-items: start;
+            }
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .action-btn {
+                font-size: 1.2rem;
+                padding: 0.8rem 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- header -->
+        <div class="navbar">
+            <div class="logo">
+                <i class="fas fa-feather-alt"></i> 
+                <span>mammo</span>ai <span style="font-weight:300; font-size:1.2rem;">⚲</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">home</a>
+                <a href="#">insight</a>
+                <a href="#">mammogram</a>
+                <a href="#about">about</a>
+            </div>
+        </div>
+
+        <!-- hero -->
+        <div class="hero">
+            <h1>clarity in<br> <strong>breast health</strong> · AI‑driven insight</h1>
+            <div class="sub">minimal, private, future‑forward. gentle mammogram analysis & generation.</div>
+        </div>
+
+        <!-- info cards / quick facts -->
+        <div class="info-grid">
+            <div class="info-item">
+                <i class="fas fa-brain"></i>
+                <h3>deep detection</h3>
+                <p>neural networks trained on high‑definition mammography. explainable AI.</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-shield-alt"></i>
+                <h3>private by design</h3>
+                <p>your images never leave your device — fully client‑side processing.</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-wave-square"></i>
+                <h3>generative mammo</h3>
+                <p>synthetic mammogram generation for education & simulation.</p>
+            </div>
+        </div>
+
+        <!-- YOUR IMAGE + AI mammogram generation description -->
+        <div class="image-showcase">
+            <div class="img-placeholder">
+                <div class="img-card">
+                    <!-- ****** YOUR IMAGE GOES HERE – replace src with your file ***** -->
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='240' viewBox='0 0 300 240'%3E%3Crect width='300' height='240' fill='%23f0ded5'/%3E%3Ccircle cx='150' cy='120' r='50' fill='%23e3c4ba'/%3E%3Cpath d='M110 80 Q150 30 190 80' stroke='%23b9877c' fill='none' stroke-width='4'/%3E%3Ctext x='80' y='180' font-family='Inter' font-size='14' fill='%23937970'%3Eyour mammogram preview%3C/text%3E%3C/svg%3E"
+                         alt="mammogram preview (your image)" />
+                    <!-- end placeholder — replace src with actual image path -->
+                    <div class="img-caption">
+                        <i class="fas fa-microscope"></i> deidentified scan · 2025
+                    </div>
+                </div>
+            </div>
+            <div class="gen-description">
+                <h2><span>AI mammogram</span> generation</h2>
+                <p>diffusion models create realistic, anonymized mammography views — perfect for research, training, or pre‑consultation simulation. style & structure controlled by prompt.</p>
+            </div>
+        </div>
+
+        <!-- PREDICT & GENERATE REPORT BUTTONS (integration points) -->
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <div class="action-row">
+                <!-- predict button — opens external project / integration -->
+                <button class="action-btn btn-predict" onclick="window.open('https://www.example.com/predict', '_blank')" title="opens prediction module">
+                    <i class="fas fa-stethoscope"></i> predict
+                </button>
+                <!-- generate report button — second integration -->
+                <button class="action-btn btn-generate" onclick="window.open('https://www.example.com/generate-report', '_blank')" title="opens generative report">
+                    <i class="fas fa-file-medical-alt"></i> generate report
+                </button>
+            </div>
+            <div class="action-note">
+                <i class="fas fa-circle"></i> both buttons open external tools (integration ready) <i class="fas fa-circle"></i>
+            </div>
+        </div>
+
+        <!-- ABOUT US section (with id for anchor) -->
+        <section id="about" class="about-section">
+            <h2><i class="fas fa-heart-pulse"></i> about us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p><strong>mammoai</strong> was born from a simple observation: early breast cancer detection should feel less intimidating. we combine minimalist design with precise AI – no clutter, no noise, just clarity.</p>
+                    <p>our team blends radiologists, ML researchers, and survivors. we build tools that respect both medical accuracy and human calm. the mammogram generator helps patients understand possible outcomes, while the prediction engine (your second tab) offers second opinion suggestions.</p>
+                    <p>— evidence based, empathic, radically simple.</p>
+                </div>
+                <div class="about-highlight">
+                    <i class="fas fa-ribbon"></i>
+                    <h4>#thinkpink</h4>
+                    <p>early detection saves lives. we donate 5% of compute to free screening NGOs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER (minimal, copyright, links) -->
+        <div class="footer">
+            <div class="copyright">
+                <i class="far fa-copyright"></i> 2025 mammoai — gentle health technology
+            </div>
+            <div class="footer-links">
+                <a href="#">privacy</a>
+                <a href="#about">about</a>
+                <a href="#">contact</a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- tiny script to smooth any integration simulation (just for demo) -->
+    <script>
+        (function() {
+            // Buttons currently open example.com — replace with your real project URLs.
+            // On a real project you can change the href inside the onclick.
+            console.log('MammoAI ready — integrate your predict / generate pages');
+        })();
+    </script>
+</body>
+</html>
